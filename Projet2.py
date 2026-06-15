@@ -5,29 +5,30 @@ class Panier:
 
 
     class LigneArticle:
-        def __init__(self, nomArti, prixUn, qteCh):
-            self.nomArti = nomArti
-            self.prixUn = prixUn
-            self.qteCh = qteCh
+        def __init__(self, nomarti, prixun, qtech):
+            self.nomarti = nomarti
+            self.prixun = prixun
+            self.qtech = qtech
             
         def Sous_total(self):
-            return self.prixUn * self.qteCh
+            return self.prixun * self.qtech
         
         
-    def add_Arti(self, nom_Art, prix_Art, qte_Art):
-        newLigne = self.LigneArticle(nom_Art, prix_Art, qte_Art)
-        self.LigneArticle.append(newLigne)
+    def add_Arti(self, nom_art, prix_art, qte_art):
+        newLigne = self.LigneArticle(nom_art, prix_art, qte_art)
+        self.lignes_panier.append(newLigne)
 
 
-    def Mont_total(self):
+    def mont_total(self):
         montantT = 0
         for ligne in self.lignes_panier:
-            montantT += ligne.Sous_total
+            montantT += ligne.Sous_total()
         return montantT  
 
     
-    def Recap(self):
-        print("---PANIER CLIENT :  {self.client} ---")
+    def recap(self):
+        print(f"---PANIER CLIENT--- :  {self.client} ")
         for ligne in self.lignes_panier:
-            print("{ligne.nomArti}:\n Prix Unitaire: {ligne.prixUn}\n Quantité: {ligne.qteCh}")
-            print("Prix Total: {ligne.Sous_total()}\n Total à payer : {ligne.montantT}")
+            print(f"{ligne.nomarti}:\n Prix Unitaire: {ligne.prixun}FCFA\n")
+            print(f"Quantité: {ligne.qtech}\n Prix Total: {ligne.Sous_total()}FCFA\n")
+        print(f"Total à payer : {self.mont_total()} FCFA")

@@ -5,6 +5,8 @@ class Etudiant:
     def add_note(self,note):
         self.note.append(note)
     def moy_id(self):
+        if len(self.note) == 0:
+            return 0
         somme = 0
         nbTotal = 0
         for note in self.note:
@@ -15,14 +17,16 @@ class Etudiant:
 
 
 class Filiere:
-    def __init__(self, fNom):
-        self.fNom = fNom
+    def __init__(self, fnom):
+        self.fnom = fnom
         self.etudiant = []
     def inscri_ption(self, nouveau):
-        self.fNom.append(nouveau)
+        self.etudiant.append(nouveau)
     def  moy_gene(self):
-        sommeGene = 0
+        if len(self.etudiant) == 0:
+            return 0
+        sommegene = 0
         for etudiant in self.etudiant:
-            sommeGene += sommeGene + etudiant.moy_id()
-            return sommeGene / len(self.etudiant)
+            sommegene += etudiant.moy_id()
+        return sommegene / len(self.etudiant)
         
